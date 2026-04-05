@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>タスク一覧</title>
+	<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+	<h1>学習記録アプリ</h1>
+	<h2>本日の学習時間</h2>
+	<span th:text="${studyTime}"></span>
+	<form th:action="@{/record-regist}" method="POST" th:object="${recordRegistForm}">
+		<span>カテゴリー</span>
+		<div class="category-selectbox">
+			<select th:field="*{categoryId}">
+				<option th:each="category : ${categoryList}" th:value="${category.categoryId}"
+					th:text="${category.categoryName}" th:selected="${category.categoryId == categoryId}">
+				</option>
+			</select>
+			<div id="category-edit"><i class="fa-solid fa-gear"></i></div>
+		</div>
+		<span>勉強時間</span>
+		<input type="text" th:field="*{studyTime}">
+		<button>新規登録</button>
+	</form>
+
+</body>
+
+</html>

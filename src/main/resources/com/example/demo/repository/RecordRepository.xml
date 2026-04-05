@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.example.demo.repository.RecordRepository">
+
+<select id="getStudyTime">
+SELECT
+	SUM(study_time) AS study_time
+FROM
+	record
+WHERE
+	study_date = CURDATE();
+</select>
+<insert id="insert">
+INSERT INTO 
+	record
+		(
+			study_date
+			,study_time
+			,category_id
+<!--			,user_id-->
+		)
+	VALUES
+		(
+			#{record.studyDate}
+			,#{record.studyTime}
+			,#{record.categoryId}
+<!--			,#{userId}-->
+		)
+</insert>
+</mapper>
