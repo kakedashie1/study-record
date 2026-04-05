@@ -23,7 +23,7 @@ public class RecordRegistController {
 	@PostMapping("/record-regist")
 	private String RegistRecord(RecordRegistForm registForm,Model model) {
 		
-		Integer studyTime = recordService.getStudyTime();
+		String[] studyTime = recordService.getStudyTime();
 		List<CategorySummary> categoryList = categoryService.getCategoryList();
 		RecordRegistForm recordRegistForm = new RecordRegistForm();
 		RecordSummary record = new RecordSummary();

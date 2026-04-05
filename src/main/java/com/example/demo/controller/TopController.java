@@ -20,7 +20,7 @@ public class TopController {
 	private final CategoryService categoryService;
 	@GetMapping("/top")
 	private String Top(Model model) {
-		Integer studyTime = recordService.getStudyTime();
+		String[] studyTime = recordService.getStudyTime();
 		List<CategorySummary> categoryList = categoryService.getCategoryList();
 		RecordRegistForm recordRegistForm = new RecordRegistForm();
 		model.addAttribute("studyTime",studyTime);

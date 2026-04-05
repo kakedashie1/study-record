@@ -8,9 +8,17 @@
 </head>
 
 <body>
+
+	
 	<h1>学習記録アプリ</h1>
 	<h2>本日の学習時間</h2>
-	<span th:text="${studyTime}"></span>
+	<div th:if="${#lists.size(studyTime) > 1}">
+		<span th:text=" ${studyTime[0]}"></span>
+		<span>時間</span>
+		<span th:text=" ${studyTime[1]}"></span>
+		<span>分</span>
+	</div>
+
 	<form th:action="@{/record-regist}" method="POST" th:object="${recordRegistForm}">
 		<span>カテゴリー</span>
 		<div class="category-selectbox">
@@ -25,7 +33,5 @@
 		<input type="text" th:field="*{studyTime}">
 		<button>新規登録</button>
 	</form>
-
 </body>
-
 </html>

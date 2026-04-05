@@ -4,7 +4,7 @@ import com.example.demo.entity.RecordSummary;
 
 public interface RecordService {
 
-	Integer getStudyTime();
+	String[] getStudyTime();
 	
 	void insert(RecordSummary record);
 }
