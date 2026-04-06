@@ -18,8 +18,15 @@ public class RecordServiceImpl implements RecordService {
 	@Transactional(readOnly = true)
 	public String[] getStudyTime() {
 		// TODO 自動生成されたメソッド・スタブ
+		String[] formattedHourMin = new String[2];
 		Integer studyTime = recordRepository.getStudyTime();
-		String[] formattedHourMin = hourMin(studyTime);
+		if (studyTime != null) {
+			formattedHourMin = hourMin(studyTime);			
+		}else {
+			formattedHourMin[0] = "00";
+			formattedHourMin[1] = "00";
+		}
+		
 		return formattedHourMin;
 	}
 
